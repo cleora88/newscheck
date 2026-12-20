@@ -1,0 +1,16 @@
+/data/
+/.venv/
+__pycache__/
+.env
+
+.env.*
+!.env.example
+*.joblib
+*.sqlite
+*.sqlite3
+*.log
+*.xml
+*.zip
+*.pdf
+/output/
+/tmp/

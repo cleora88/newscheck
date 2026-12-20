@@ -1,0 +1,16 @@
+// Paste the verified run_id from data/fabric-verification/enriched-replay-results.json.
+// Query 1: Historical replay arrivals and model flags in one-minute windows.
+let run_id = '<your verified replay run ID>';
+ReplayEnriched
+| where replay_run_id == run_id
+| summarize articles = count(), flagged = countif(prediction == 1) by window_utc = bin(arrival_utc, 1m)
+| order by window_utc asc
+
+// Query 2: Review priorities and separate headline/evidence signals in five-minute windows.
+let run_id = '<your verified replay run ID>';
+ReplayEnriched
+| where replay_run_id == run_id
+| summarize articles=count(), headline_flags=countif(clickbait_score>=0.5),
+            candidate_evidence=countif(candidate_count>0)
+  by window_utc=bin(arrival_utc,5m), priority
+| order by window_utc asc
