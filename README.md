@@ -4,9 +4,16 @@ NewsCheck is a CDDA project for prioritizing English news articles for human rev
 
 ## Start from a clean clone
 
-1. Use Python 3.12 or newer. Create and activate a virtual environment, then run `python -m pip install -r requirements.txt`.
-2. Obtain the source files below and preserve the filenames. Use your own copies under the ignored `data/` directory.
-3. Run the preparation commands from the repository root.
+Install Python 3.12 or newer, then clone the project. These commands are for Windows PowerShell.
+
+```powershell
+git clone https://github.com/cleora88/newscheck.git
+cd newscheck
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Download the source files below and preserve their filenames. Create the indicated folders under the repository root.
 
 | Source | Local path |
 | --- | --- |
@@ -17,21 +24,21 @@ NewsCheck is a CDDA project for prioritizing English news articles for human rev
 Download source files under their respective terms. If an AI assistant downloads any files for you, ask it to show actual byte or percentage progress.
 
 ```powershell
-python scripts/check_setup.py
-python scripts/train_local.py
-python scripts/enrich_local.py
-python scripts/build_categories.py
-python scripts/review_queue.py --limit 1
-python scripts/check_setup.py
-python -m streamlit run scripts/streamlit_app.py --server.address 127.0.0.1
+.\.venv\Scripts\python.exe scripts/check_setup.py
+.\.venv\Scripts\python.exe scripts/train_local.py
+.\.venv\Scripts\python.exe scripts/enrich_local.py
+.\.venv\Scripts\python.exe scripts/build_categories.py
+.\.venv\Scripts\python.exe scripts/review_queue.py --limit 1
+.\.venv\Scripts\python.exe scripts/check_setup.py
+.\.venv\Scripts\python.exe -m streamlit run scripts/streamlit_app.py --server.address 127.0.0.1
 ```
 
-Open the URL printed by Streamlit. This setup trains the reproducible local baseline, prepares the article and evidence queue, and initializes SQLite. Stop the server with Ctrl+C. The original Fabric-trained models require trusted exports from your own Fabric runs. OneLake contents, published dashboards, and private cloud configuration are outside the clone.
+Open the URL printed by Streamlit (usually http://127.0.0.1:8501). Select **Local baseline**, click **Load held-out demo article**, then **Analyze article**. This setup trains the reproducible local baseline, prepares the article and evidence queue, and initializes SQLite. Stop the server with Ctrl+C. The original Fabric-trained models require trusted exports from your own Fabric runs. OneLake contents, published dashboards, and private cloud configuration are outside the clone.
 
 ## Optional live evidence and related coverage
 
-- **Google Fact Check.** Enable Fact Check Tools API in your Google Cloud project and create a restricted key. Save it in Windows with `.scriptsconfigure_api_key.ps1`, or inject `FACT_CHECK_API_KEY` securely into the process environment.
-- **GNews.** Create a Free-plan key for the optional fallback when GDELT fails. On Windows run `.scriptsconfigure_api_key.ps1 -Provider GNews`, or inject `GNEWS_API_KEY` securely.
+- **Google Fact Check.** Enable Fact Check Tools API in your Google Cloud project and create a restricted key. Save it in Windows with `.\scripts\configure_api_key.ps1`, or inject `FACT_CHECK_API_KEY` securely into the process environment.
+- **GNews.** Create a Free-plan key for the optional fallback when GDELT fails. On Windows run `.\scripts\configure_api_key.ps1 -Provider GNews`, or inject `GNEWS_API_KEY` securely.
 - Paste keys only into the hidden prompt or your own secret manager. Keep keys out of chats, Git history, environment files checked into Git, URLs, and screenshots. The local AVeriTeC archive and scoring work without keys.
 
 ## Fabric reproduction

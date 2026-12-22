@@ -14,6 +14,8 @@ GENERATED = {
     'data/prepared/winner.joblib': 'Run scripts/train_local.py.',
     'data/prepared/model_split_manifest.csv': 'Run scripts/train_local.py.',
     'data/enriched/clickbait.joblib': 'Run scripts/enrich_local.py.',
+    'data/enriched/enrichment_audit.json': 'Run scripts/enrich_local.py.',
+    'data/enriched/review_queue.csv': 'Run scripts/enrich_local.py, then scripts/build_categories.py.',
     'data/enriched/evidence_candidates.csv': 'Run scripts/enrich_local.py.',
     'data/enriched/topic_annotations.csv': 'Run scripts/build_categories.py.',
     'data/enriched/editorial.sqlite': 'Run scripts/review_queue.py --limit 1.',
@@ -37,6 +39,7 @@ def main():
         if not (ROOT/'data/cloud'/name).is_file():
             print(f'Optional Fabric artifact missing: data/cloud/{name}')
     print('See README.md for setup.' if missing else 'Local files are present. Launch Streamlit as shown in README.md.')
+    return int(missing)
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())
