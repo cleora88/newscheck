@@ -2,6 +2,11 @@
 
 NewsCheck is a CDDA project for prioritizing English news articles for human review. It scores article text, labels topics, estimates clickbait likelihood, and retrieves candidate published evidence. The repository contains a local reproduction path and Fabric notebook sources.
 
+## Project presentation
+
+- [Final report (PDF)](docs/NewsCheck_Report.pdf)
+- [Defense slides (PowerPoint)](docs/NewsCheck_Defense.pptx)
+
 ## Start from a clean clone
 
 Install Python 3.12 or newer, then clone the project. These commands are for Windows PowerShell.
